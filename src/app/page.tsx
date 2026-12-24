@@ -19,6 +19,7 @@ import {
 
 import { SuggestionForm } from "@/components/suggestion-form";
 import { WaitlistForm } from "@/components/waitlist-form";
+import { trackPlayStoreClick } from "@/lib/analytics";
 
 /** The Android app's Play Store page. The referrer tag lets Play Console show
  *  how many installs came from this site. */
@@ -106,7 +107,7 @@ function Header({
         <a href="#about" onClick={() => setMenuOpen(() => false)}>About</a>
       </nav>
       {/* No "Log in": accounts live in the app, so the door here is the store. */}
-      <a className="button button-small header-cta" href={PLAY_URL} target="_blank" rel="noopener">
+      <a className="button button-small header-cta" href={PLAY_URL} target="_blank" rel="noopener" onClick={() => trackPlayStoreClick("header")}>
         Get the app <ArrowRight size={15} />
       </a>
       <button
@@ -136,7 +137,7 @@ function Hero() {
           you might naturally click with.
         </p>
         <div className="hero-actions">
-          <a className="button" href={PLAY_URL} target="_blank" rel="noopener">
+          <a className="button" href={PLAY_URL} target="_blank" rel="noopener" onClick={() => trackPlayStoreClick("hero")}>
             <Play size={17} fill="currentColor" /> Get it on Google Play
           </a>
           <a className="text-link" href="#experience">
@@ -590,7 +591,7 @@ function WaitlistSection() {
           Nehzn is out now on Android. Get it on Google Play and help shape what
           comes next.
         </p>
-        <a className="button button-light" href={PLAY_URL} target="_blank" rel="noopener">
+        <a className="button button-light" href={PLAY_URL} target="_blank" rel="noopener" onClick={() => trackPlayStoreClick("waitlist")}>
           <Play size={17} fill="currentColor" /> Get it on Google Play
         </a>
         <p className="waitlist-note">On iPhone? Join the waitlist and we&apos;ll tell you when it&apos;s ready.</p>

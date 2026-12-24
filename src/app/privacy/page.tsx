@@ -133,6 +133,7 @@ export default function PrivacyPage() {
           <li><strong>Cloudflare R2</strong> — photo storage.</li>
           <li><strong>Resend</strong> (United States) — sign-in codes and service email.</li>
           <li><strong>OpenAI</strong> (United States) — writes the daily prompt and checks Stranger Sync proof photos. It is never sent your profile, your name or your messages with other people.</li>
+          <li><strong>Mixpanel</strong> (United States) — counts visits to this website and clicks on its buttons. It is not used in the app and is never sent your name, email or profile.</li>
           <li><strong>Ola Maps</strong> (India) — map tiles and place search, requested through our servers so your device is not identified to them.</li>
         </ul>
       </Section>
