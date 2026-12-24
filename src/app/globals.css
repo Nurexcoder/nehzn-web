@@ -631,6 +631,7 @@ h1 em, h2 em, h3 em {
 .waitlist-content .eyebrow { color: #9fe0d1; }
 .waitlist-content h2 { font-size: clamp(43px, 5.3vw, 74px); max-width: 650px; }
 .waitlist-content > p:not(.eyebrow) { color: #d0eee7; font-size: 16px; line-height: 1.65; max-width: 450px; }
+.waitlist-content > p.waitlist-note { color: #acd6cd; font-size: 14px; margin-top: 34px; }
 .waitlist-form { margin-top: 36px; max-width: 650px; }
 .input-row { display: flex; gap: 12px; }
 .waitlist-form input,

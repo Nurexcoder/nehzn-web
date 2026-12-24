@@ -11,6 +11,7 @@ import {
   Heart,
   Menu,
   Music2,
+  Play,
   Sparkles,
   Check,
   X,
@@ -18,6 +19,11 @@ import {
 
 import { SuggestionForm } from "@/components/suggestion-form";
 import { WaitlistForm } from "@/components/waitlist-form";
+
+/** The Android app's Play Store page. The referrer tag lets Play Console show
+ *  how many installs came from this site. */
+const PLAY_URL =
+  "https://play.google.com/store/apps/details?id=com.nehzn.app&referrer=utm_source%3Dnehzn_web";
 
 /** Self-hosted rather than hotlinked, so the page never depends on a CDN. */
 const photos = {
@@ -99,10 +105,9 @@ function Header({
         <a href="#discover" onClick={() => setMenuOpen(() => false)}>Discover</a>
         <a href="#about" onClick={() => setMenuOpen(() => false)}>About</a>
       </nav>
-      {/* No "Log in": the app isn't open yet, and a door that leads nowhere is
-          the fastest way to lose someone's trust. */}
-      <a className="button button-small header-cta" href="#waitlist">
-        Join the waitlist <ArrowRight size={15} />
+      {/* No "Log in": accounts live in the app, so the door here is the store. */}
+      <a className="button button-small header-cta" href={PLAY_URL} target="_blank" rel="noopener">
+        Get the app <ArrowRight size={15} />
       </a>
       <button
         className="menu-button"
@@ -131,8 +136,8 @@ function Hero() {
           you might naturally click with.
         </p>
         <div className="hero-actions">
-          <a className="button" href="#waitlist">
-            Join the waitlist <ArrowRight size={17} />
+          <a className="button" href={PLAY_URL} target="_blank" rel="noopener">
+            <Play size={17} fill="currentColor" /> Get it on Google Play
           </a>
           <a className="text-link" href="#experience">
             Explore Nehzn <ArrowDownRight size={17} />
@@ -582,9 +587,13 @@ function WaitlistSection() {
           Want to be there from the <em>beginning?</em>
         </h2>
         <p>
-          Nehzn is being built now. Join the waitlist and help shape what comes
-          next.
+          Nehzn is out now on Android. Get it on Google Play and help shape what
+          comes next.
         </p>
+        <a className="button button-light" href={PLAY_URL} target="_blank" rel="noopener">
+          <Play size={17} fill="currentColor" /> Get it on Google Play
+        </a>
+        <p className="waitlist-note">On iPhone? Join the waitlist and we&apos;ll tell you when it&apos;s ready.</p>
         <WaitlistForm />
       </div>
     </section>
